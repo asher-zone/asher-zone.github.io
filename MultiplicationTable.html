@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Multiplication Table</title>
+
+  <style>
+    body {
+      background-color: #d1ebf6;
+      font-family: Arial, sans-serif;
+      color: #1f6fa8;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #4cb4f0;
+    }
+
+    .card {
+      background-color: white;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 25px;
+      border-radius: 15px;
+      border: 3px solid #4cb4f0;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.67);
+    }
+
+    input {
+      padding: 8px;
+      font-size: 16px;
+      border: 2px solid #b0daec;
+      border-radius: 8px;
+      width: 80px;
+      text-align: center;
+    }
+
+    button {
+      padding: 9px 18px;
+      font-size: 16px;
+      background-color: #4cb4f0;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1f6fa8;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin: 20px auto 0 auto;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    td {
+      border: 2px solid #b0daec;
+      padding: 8px 14px;
+      font-size: 16px;
+    }
+
+    tr:nth-child(even) {
+      background-color: #d1ebf6;
+    }
+
+    td:first-child {
+      background-color: #b0daec;
+      font-weight: bold;
+    }
+
+    .error {
+      color: #c0392b;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Multiplication Table</h1>
+    <p>Hello! Enter a number and I'll show its table from 1 to 10.</p>
+
+    <input type="number" id="numInput" placeholder="e.g. 7" min="1">
+    <button onclick="showTable()">Show Table</button>
+
+    <p id="message" class="error"></p>
+
+    <div id="tableArea"></div>
+  </div>
+
+  <script>
+    function showTable() {
+      let input = document.getElementById("numInput").value;
+      let message = document.getElementById("message");
+      let tableArea = document.getElementById("tableArea");
+
+      message.innerHTML = "";
+      tableArea.innerHTML = "";
+
+      // input validationssszzz
+      let num = Number(input);
+      if (input === "" || num < 1 || isNaN(num)) {
+        message.innerHTML = "Please enter a number from 1 and up.";
+        return;
+      }
+
+      let html = "<table>";
+
+      for (let i = 1; i <= 10; i++) {
+        html += "<tr>";
+        html += "<td>" + num + " × " + i + " = " + "</td>";
+        html += "<td>" + (num * i) + "</td>";
+        html += "</tr>";
+      }
+
+      html += "</table>";
+
+      tableArea.innerHTML = html;
+    }
+  </script>
+
+</body>
+</html>

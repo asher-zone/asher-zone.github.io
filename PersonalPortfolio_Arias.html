@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio</title>
+
+    <!--   Color Palette kasi favorite ko:
+           --blue-main  #4cb4f0  (main brand blue)
+           --blue-mid   #b0daec  (soft blue)
+           --blue-light #d1ebf6  (very light blue)
+           --blue-dark  #1f6fa8  (extra dark shade for text/contrast) -->
+    
+    <style>
+        :root {
+            --blue-main: #4cb4f0;
+            --blue-mid: #b0daec;
+            --blue-light: #d1ebf6;
+            --blue-dark: #1f6fa8;
+            --text-dark: #1b2a38;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; 
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            color: var(--text-dark);
+            background-color: var(--blue-light);
+            line-height: 1.6;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--blue-main);
+            padding: 14px 20px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            box-shadow: 0 2px 10px rgba(31, 111, 168, 0.25);
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--blue-dark);
+            transform: translateY(-2px); /* lifts the link up slightly */
+        }
+
+        section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 35px 30px;
+            background-color: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(31, 111, 168, 0.12);
+        }
+
+        h1, h2, h3 {
+            color: var(--blue-dark);
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            border-bottom: 3px solid var(--blue-mid);
+            padding-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 14px;
+        }
+
+        #home {
+            text-align: center;
+            background: linear-gradient(135deg, var(--blue-light), var(--blue-mid));
+        }
+
+        #profile-pic {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--white);
+            box-shadow: 0 4px 15px rgba(31, 111, 168, 0.3);
+            cursor: pointer;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        #profile-pic:hover {
+            transform: scale(1.06);
+            box-shadow: 0 8px 25px rgba(31, 111, 168, 0.45);
+        }
+
+        .tagline {
+            color: var(--blue-dark);
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .hint {
+            font-size: 0.85rem;
+            color: #5b7a8f;
+            margin-top: 6px;
+        }
+
+        /* ---------- 5. LISTS ---------- */
+        ul, ol {
+            margin: 12px 0 12px 25px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .skill-item {
+            background-color: var(--blue-light);
+            border: 2px solid var(--blue-mid);
+            color: var(--blue-dark);
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 25px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background-color: var(--blue-mid);
+            transform: translateY(-3px);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .project-card {
+            background-color: var(--blue-light);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 5px solid var(--blue-main);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 22px rgba(31, 111, 168, 0.2);
+        }
+
+        .project-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .gif-box {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin: 15px auto;
+            border: 3px solid var(--blue-mid);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: var(--blue-main);
+            color: var(--white);
+            padding: 12px 10px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid var(--blue-mid);
+        }
+
+        tr:nth-child(even) td {
+            background-color: var(--blue-light);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 15px;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--blue-dark);
+            font-size: 0.95rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--blue-mid);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            background-color: var(--white);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--blue-main);
+            box-shadow: 0 0 0 3px rgba(76, 180, 240, 0.25);
+        }
+
+        button {
+            background-color: var(--blue-main);
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: var(--blue-dark);
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0); /* presses back down on click */
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: var(--blue-dark);
+            color: var(--white);
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: var(--blue-light);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;                 
+                transform: translateY(30px); 
+            }
+            to {
+                opacity: 1;                 
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: fadeUp 0.8s ease-out both;
+        }
+
+        
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-10px); }
+        }
+
+        .float {
+            animation: floaty 3s ease-in-out infinite; /* infinite = loops forever */
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 15px rgba(31, 111, 168, 0.5); }
+            50%      { box-shadow: 0 4px 30px rgba(76, 180, 240, 0.9); }
+        }
+
+        #profile-pic {
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @media (max-width: 600px) {
+            section {
+                margin: 20px 12px;
+                padding: 25px 18px;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            #profile-pic {
+                width: 130px;
+                height: 130px;
+            }
+
+            nav a {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<!-- HTML section hooooo here we go -->
+<body>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- ==================== HOME & PROFILE ==================== -->
+    <section id="home">
+        <img id="profile-pic" src="Profile Picture 1.jfif" alt="My Profile Picture">
+
+        <h1>Gian Asher Arias</h1>
+        <p class="tagline">2nd Year BSIT Student from PUP - San Pedro Campus</p>
+        <p class="hint">(Click my photo to see another one!)</p>
+
+        <img class="gif-box" src="cinnamoroll.gif" alt="Decorative animation" width="180">
+        <p class="hint">Hello!</p>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section id="about">
+        <h2>About Me</h2>
+
+        <p>Hello! I'm <strong>Gian Asher Arias</strong>, a 2nd year BSIT student at <strong>The Polytechnic University of the Philippines - San Pedro Campus</strong>. I am currently 20 years old, born on March 13, 2006. To be honest, IT wasn't really my first choice — I actually wanted to pursue healthcare, but due to certain circumstances, I had to choose practicality over passion. So instead of giving up on it, I've been trying to learn to love IT, especially since I had a pretty rough start handling IT subjects during my freshman year.</p>
+
+        <p>Despite that rocky beginning, I've developed a passion for the IT field and I'm eager to apply my technical skills and learn new things. I'm highly motivated to learn, adapt, and develop new skills in technology to solve real-world problems. As for where I'm headed, I still don't know exactly what field of IT to go into, but I'm leaning toward either <em>Web Development</em> or <em>QA Testing</em> if ever given the chance.</p>
+
+        <img class="gif-box" src="font-hacker.gif" alt="Coding animation" width="220">
+    </section>
+
+    <!-- ==================== SKILLS ==================== -->
+    <section id="skills">
+        <h2>Skills</h2>
+
+        <div class="skill-list">
+            <span class="skill-item">HTML</span>
+            <span class="skill-item">CSS</span>
+            <span class="skill-item">JavaScript</span>
+            <span class="skill-item">Python</span>
+            <span class="skill-item">Basic Java</span>
+        </div>
+
+        <h3>Soft Skills</h3>
+        <ul>
+            <li>Teamwork</li>
+            <li>Adaptability</li>
+            <li>Empathy</li>
+            <li>Transparency</li>
+        </ul>
+    </section>
+
+    <!-- ==================== PROJECTS ==================== -->
+    <section id="projects">
+        <h2>Projects</h2>
+
+        <p><em>These are some projects I have made for school.</em></p>
+
+        <div class="project-grid">
+            <div class="project-card">
+                <h3>PlantLab</h3>
+                <p>This was a capstone project I made back in 12th grade and also the first website I've ever made.</p>
+                <p>Click <a href ="https://plantlab.tiiny.site/">here</a> to see it!</p>
+                <p><strong>Tools:</strong> [HTML, CSS]</p>
+            </div>
+
+            <div class="project-card">
+                <h3>Shopping Cart Simulation</h3>
+                <p>This was an activity we were tasked to do back in freshman year.</p>
+                <p>Click <a href="Program.cs">here</a> to download and try it out!</p>
+                <p><strong>Tools:</strong> C#</p>
+            </div>
+
+            <div class="project-card">
+                <h3>Multiplication Table</h3>
+                <p>This was an activity for my Free Elective 1 course this sophomore year.</p>
+                <p>Click <a href="MultiplicationTable.html">here</a> to download and try it out!</p>
+                <p><strong>Tools:</strong> HTML, CSS, JavaScript</p>
+            </div>
+        </div>
+
+        <img class="gif-box float" src="helloworld-programming.gif" alt="Another coding gif" width="300">
+    </section>
+
+    <!-- ==================== ACHIEVEMENTS ==================== -->
+    <section id="achievements">
+        <h2>Achievements</h2>
+
+        <table>
+            <tr>
+                <th>Year</th>
+                <th>Achievement</th>
+                <th>Organization / School</th>
+            </tr>
+            <tr>
+                <td>2019</td>
+                <td>Graduated Valedictorian</td>
+                <td>Ark of the Covenant School</td>
+            </tr>
+            <tr>
+                <td>2020-2022</td>
+                <td>With Honors</td>
+                <td>St. Paul Montessori School</td>
+            </tr>
+            <tr>
+                <td>2023</td>
+                <td>With High Honors</td>
+                <td>St. Paul Montessori School</td>
+            </tr>
+            <tr>
+                <td>2024</td>
+                <td>With High Honors</td>
+                <td>University of Perpetual Help System Laguna</td>
+            </tr>
+            <tr>
+                <td>2025</td>
+                <td>With Honors</td>
+                <td>University of Perpetual Help System Laguna</td>
+            </tr>
+        </table>
+
+        <h3>Organizations</h3>
+        <ol>
+            <li>Grade 10 - Supreme Student Government — <em>Sgt. @ Arms</em></li>
+            <li>1st Year College - Present - PUPSPC Hiyas Dance Troupe — <em>Member</em></li>
+            <li>1st Year College - Present - PUPSPC Explorers in Communication and Information Technology(EXPLICIT) — <em>Member</em></li>
+        </ol>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact">
+        <h2>Send Me a Message</h2>
+
+        <p>You can also reach me on my
+            <!-- EXTERNAL LINK requirement -->
+            <a href="https://www.facebook.com/ashr.0313" target="_blank">Facebook profile.</a>
+            or email me at <a href="mailto:ariasgianasher@.com">ariasgianasher@gmail.com</a>.
+        </p>
+
+        <form id="contact-form">
+            <div>
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+            </div>
+
+            <div>
+                <label for="email">Your Email:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div>
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="4" placeholder="Type your message here..." required></textarea>
+            </div>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+        <p id="form-status"></p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Gian Asher Arias | <a href="#home">Back to Top</a></p>
+    </footer>
+
+    <!-- INTERNAL JAVASCRIPT SECTIONNN-->
+    <script>
+        const photos = [
+            "Profile Picture 1.jfif",
+            "Profile Picture 2.jpg",
+            "Profile Picture 3.jpg",
+            "Profile Picture 4.jpg"
+        ];
+
+        let currentPhoto = 0; // starts at the first photo (index 0)
+
+        const profilePic = document.getElementById("profile-pic");
+
+        profilePic.addEventListener("click", function () {
+            currentPhoto = (currentPhoto + 1) % photos.length;
+
+            profilePic.src = photos[currentPhoto];
+
+            profilePic.style.transform = "scale(0.9)";
+            setTimeout(function () {
+                profilePic.style.transform = "scale(1)";
+            }, 150);
+        });
+
+        const sections = document.querySelectorAll("section");
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, { threshold: 0.15 });
+
+        sections.forEach(function (section) {
+            // Start hidden and slightly lower
+            section.style.opacity = "0";
+            section.style.transform = "translateY(30px)";
+            section.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+            observer.observe(section);
+        });
+
+
+        const form = document.getElementById("contact-form");
+        const status = document.getElementById("form-status");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value;
+
+            // Show a thank-you message
+            status.textContent = "Thank you, " + name + "! Your message has been received.";
+            status.style.color = "#1f6fa8";
+            status.style.fontWeight = "bold";
+
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>
